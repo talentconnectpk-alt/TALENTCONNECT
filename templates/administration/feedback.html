@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feedback</title>
+</head>
+<body>
+    <table border="">
+        <tr>
+            <th>NAME</th>
+            <th>FEEDBACK</th>
+            <th>RATING</th>
+            <th>DATE</th>
+        </tr>
+         {% for i in a %}
+        <tr>
+            <td>{{i.CLIENTID.Fullname}}</td>
+            <td>{{i.Feedback}}</td>
+            <td>{{i.Rating}}</td>
+            <td>{{i.Date}}</td>
+
+            
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="">
+        <tr>
+            <th>CLIENT</th>
+            <th>PHONE</th>
+            <th>EMAIL</th>
+            <th>FREELANCER</th>
+            <th>START</th>
+            <th>END</th>
+            <th>STATUS</th>
+        </tr>
+        <tr>
+          {% for i in a %}
+            <th>{{i.CLIENTID.Fullname}}</th>
+            <th>{{i.CLIENTID.Phone}}</th>
+            <th>{{i.CLIENTID.Email}}</th>
+            <th>{{i.SLOTID.FREELANCERID.Fullname}}</th>
+            <th>{{i.SLOTID.StartingTime}}</th>
+            <th>{{i.SLOTID.EndingTime}}</th>
+            <th>{{i.Status}}</th>
+                      
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html>

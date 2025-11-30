@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Verify</title>
+</head>
+<body>
+    <table border="3">
+        <tr>
+            <th>NAME</th>
+            <th>PHONE</th>
+            <th>LATITUDE</th>
+            <th>LONGITUDE</th>
+            <th>JOB DESCRIPTION</th>
+            <th>E-MAIL</th>
+        </tr>
+        {% for i in a %}
+        <tr>
+            <td>{{i.Fullname}}</td>
+            <td>{{i.Phone}}</td>
+            <td>{{i.Latitude}}</td>
+            <td>{{i.Longitude}}</td>
+            <td>{{i.JobDescription}}</td>
+            <td>{{i.Email}}</td>
+            <td rowspan="3">
+                <div class="link-area">
+                    {% if i.LOGINID.Usertype == "pending" %}
+                   <a href="/acceptFreelancer/{{i.id}}"><button>accept</button></a>
+                   <a href="/rejectFreelancer/{{i.id}}"><button>reject</button></a>
+                    {% elif i.LOGINID.Usertype == "rejected" %}
+                    <a href="/acceptFreelancer/{{i.id}}"><button>accept</button></a>
+                    {% else %}
+                    <a href="/rejectFreelancer/{{i.id}}"><button>reject</button></a>
+                  {% endif %}
+
+                    </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
